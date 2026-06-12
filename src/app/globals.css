@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #020817;
+  
+  --color-primary: #1e1b4b; /* Navy Blue */
+  --color-primary-foreground: #ffffff;
+  
+  --color-accent: #a855f7; /* Purple */
+  --color-accent-foreground: #ffffff;
+  
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #020817;
+
+  --color-border: #e2e8f0;
+}
+
+.dark {
+  --color-background: #020817; /* Dark Navy Background */
+  --color-foreground: #f8fafc;
+  
+  --color-primary: #312e81; /* Lighter Navy for contrast */
+  --color-primary-foreground: #ffffff;
+  
+  --color-accent: #c084fc; /* Lighter Purple for dark mode */
+  --color-accent-foreground: #ffffff;
+  
+  --color-muted: #1e293b;
+  --color-muted-foreground: #94a3b8;
+
+  --color-card: rgba(30, 41, 59, 0.5); /* Glassmorphic card base */
+  --color-card-foreground: #f8fafc;
+
+  --color-border: #334155;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted-foreground);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
