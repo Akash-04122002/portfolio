@@ -17,7 +17,7 @@ export default function Contact() {
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
           <div className="w-20 h-1 bg-accent mx-auto rounded-full mb-8"></div>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+            I&apos;m currently looking for new opportunities. Whether you have a question or just want to say hi, I&apos;ll try my best to get back to you!
           </p>
         </motion.div>
 
@@ -71,12 +71,28 @@ export default function Contact() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="glass p-8 rounded-2xl"
           >
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            <form 
+              className="space-y-6" 
+              onSubmit={(e) => {
+                e.preventDefault();
+                const formData = new FormData(e.currentTarget);
+                const name = formData.get("name");
+                const email = formData.get("email");
+                const message = formData.get("message");
+                
+                const text = `Hi Akash, I'm ${name} (${email}).%0A%0A${message}`;
+                const whatsappUrl = `https://wa.me/917339187118?text=${text}`;
+                
+                window.open(whatsappUrl, '_blank');
+              }}
+            >
               <div>
                 <label htmlFor="name" className="block text-sm font-medium mb-2">Name</label>
                 <input 
                   type="text" 
                   id="name" 
+                  name="name"
+                  required
                   className="w-full bg-background border border-border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
                   placeholder="John Doe"
                 />
@@ -86,6 +102,8 @@ export default function Contact() {
                 <input 
                   type="email" 
                   id="email" 
+                  name="email"
+                  required
                   className="w-full bg-background border border-border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
                   placeholder="john@example.com"
                 />
@@ -94,14 +112,16 @@ export default function Contact() {
                 <label htmlFor="message" className="block text-sm font-medium mb-2">Message</label>
                 <textarea 
                   id="message" 
+                  name="message"
+                  required
                   rows={4}
                   className="w-full bg-background border border-border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all resize-none"
                   placeholder="Your message..."
                 ></textarea>
               </div>
               <button 
-                type="button" 
-                className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 py-4 rounded-xl font-bold transition-all shadow-lg"
+                type="submit" 
+                className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 py-4 rounded-xl font-bold transition-all shadow-lg cursor-pointer"
               >
                 Send Message <Send size={18} />
               </button>

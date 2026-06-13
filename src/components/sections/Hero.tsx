@@ -37,7 +37,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="text-xl md:text-2xl text-foreground/80 font-medium mb-6"
         >
-          MSc Information Technology Graduate | Python Developer | AI Enthusiast
+          MSc Information Technology Graduate | Java Full Stack Developer | Python Developer
         </motion.h2>
         
         <motion.p 
@@ -46,8 +46,8 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="max-w-2xl mx-auto text-muted-foreground text-lg mb-10 leading-relaxed"
         >
-          Motivated IT fresher with strong foundations in Python, SQL, Flask, Machine Learning, and Web Development. 
-          Passionate about building real-world software solutions and AI-powered applications.
+          Motivated IT fresher with strong foundations in Java, Spring Boot, React, Python, and SQL. 
+          Passionate about building scalable full-stack applications and real-world software solutions.
         </motion.p>
         
         <motion.div 

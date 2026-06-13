@@ -6,18 +6,19 @@ const skillCategories = [
   {
     title: "Programming Languages",
     skills: [
+      { name: "Java", level: 90 },
       { name: "Python", level: 90 },
       { name: "SQL", level: 85 },
-      { name: "C", level: 80 },
       { name: "C++", level: 75 },
     ]
   },
   {
     title: "Web Technologies",
     skills: [
+      { name: "React", level: 85 },
+      { name: "Spring Boot", level: 85 },
       { name: "HTML & CSS", level: 90 },
       { name: "JavaScript", level: 80 },
-      { name: "Flask", level: 85 },
     ]
   },
   {
@@ -25,14 +26,15 @@ const skillCategories = [
     skills: [
       { name: "MySQL", level: 85 },
       { name: "PostgreSQL", level: 80 },
+      { name: "MongoDB", level: 75 },
     ]
   },
   {
     title: "Tools & Platforms",
     skills: [
       { name: "Git & GitHub", level: 85 },
-      { name: "VS Code", level: 95 },
-      { name: "Google Colab", level: 90 },
+      { name: "VS Code / IntelliJ", level: 90 },
+      { name: "Postman", level: 85 },
     ]
   }
 ]
